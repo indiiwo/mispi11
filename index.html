@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР11: Количество цифр в числе</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+        #calculate {
+            background: #4CAF50;
+            color: white;
+        }
+        #reset {
+            background: #f44336;
+            color: white;
+        }
+        .result {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>ЛР11: Количество цифр в числе</h2>
+    
+    <form id="numberForm">
+        <div class="form-group">
+            <label>Введите целое число:</label>
+            <input type="number" id="inputNumber" placeholder="Пример: 12345 или -987">
+        </div>
+        
+        <div class="form-group">
+            <label>Количество цифр:</label>
+            <input type="text" id="outputResult" readonly>
+        </div>
+        
+        <div>
+            <button type="button" id="calculate">Вычислить</button>
+            <button type="button" id="reset">Сбросить</button>
+        </div>
+    </form>
+    
+    <div class="result" id="resultMessage"></div>
+
+    <script>
+        // Получаем элементы
+        const inputNumber = document.getElementById('inputNumber');
+        const outputResult = document.getElementById('outputResult');
+        const calculateBtn = document.getElementById('calculate');
+        const resetBtn = document.getElementById('reset');
+        const resultMessage = document.getElementById('resultMessage');
+        
+        // Функция вычисления количества цифр с помощью цикла WHILE
+        function countDigits(num) {
+            // Проверка на ноль
+            if (num === 0) {
+                return 1;
+            }
+            
+            // Берем модуль числа (убираем минус)
+            let tempNum = Math.abs(num);
+            let count = 0;
+            
+            // Цикл while для подсчета цифр
+            while (tempNum >= 1) {
+                tempNum = Math.floor(tempNum / 10); // Убираем последнюю цифру
+                count++; // Увеличиваем счетчик
+            }
+            
+            return count;
+        }
+        
+        // Обработчик кнопки "Вычислить"
+        calculateBtn.addEventListener('click', function() {
+            const inputValue = parseInt(inputNumber.value);
+            
+            // Проверка ввода
+            if (isNaN(inputValue)) {
+                outputResult.value = "Ошибка!";
+                resultMessage.textContent = "Введите целое число";
+                resultMessage.style.background = '#f44336';
+                return;
+            }
+            
+            // Вычисляем количество цифр
+            const digitCount = countDigits(inputValue);
+            
+            // Выводим результат
+            outputResult.value = digitCount;
+            resultMessage.textContent = `Число ${inputValue} содержит ${digitCount} цифр`;
+            resultMessage.style.background = '#2196F3';
+            
+            // Показываем процесс в консоли
+            console.log("=== Процесс вычисления ===");
+            console.log(`Исходное число: ${inputValue}`);
+            console.log(`Модуль числа: ${Math.abs(inputValue)}`);
+            
+            let demoNum = Math.abs(inputValue);
+            let step = 1;
+            while (demoNum >= 1) {
+                const nextNum = Math.floor(demoNum / 10);
+                console.log(`Шаг ${step}: ${demoNum} / 10 = ${nextNum}`);
+                demoNum = nextNum;
+                step++;
+            }
+            console.log(`Итого цифр: ${digitCount}`);
+        });
+        
+        // Обработчик кнопки "Сбросить"
+        resetBtn.addEventListener('click', function() {
+            inputNumber.value = '';
+            outputResult.value = '';
+            resultMessage.textContent = '';
+            inputNumber.focus();
+        });
+        
+        // Автоматический фокус на поле ввода
+        window.onload = function() {
+            inputNumber.focus();
+        };
+    </script>
+</body>
+</html>
